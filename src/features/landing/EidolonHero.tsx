@@ -1,39 +1,12 @@
 // Adapted from the licensed HorizonX EIDOLON hero. See CREDITS.md.
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ArrowDown,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Pause,
-  Play,
-} from 'lucide-react'
+import { ArrowDown, ArrowRight } from 'lucide-react'
 import gsap from 'gsap'
 
 export default function EidolonHero() {
   const rootRef = useRef<HTMLElement>(null)
-  const [scene, setScene] = useState(0)
-  const [failed, setFailed] = useState(false)
-  const [paused, setPaused] = useState(
-    () => matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
-  const video = useRef<HTMLVideoElement>(null)
 
-  useEffect(() => {
-    const pref = matchMedia('(prefers-reduced-motion: reduce)')
-    const change = () => setPaused(pref.matches)
-    pref.addEventListener('change', change)
-    return () => pref.removeEventListener('change', change)
-  }, [])
-  useEffect(() => {
-    if (!video.current) return
-    if (paused) video.current.pause()
-    else
-      void video.current.play().catch((err) => {
-        if (err.name !== 'AbortError') setPaused(true)
-      })
-  }, [scene, paused])
   useLayoutEffect(() => {
     const mm = gsap.matchMedia()
     mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -54,9 +27,9 @@ export default function EidolonHero() {
             },
           )
           .fromTo(
-            '[data-video]',
+            '[data-artwork]',
             { scale: 1.16 },
-            { scale: 1.02, duration: 2.6 },
+            { scale: 1, duration: 2.6 },
             0,
           )
           .fromTo(
@@ -92,43 +65,18 @@ export default function EidolonHero() {
     return () => mm.revert()
   }, [])
 
-  function changeScene() {
-    setScene((current) => 1 - current)
-  }
   return (
-    <section
-      className={'hero scene-' + scene}
-      ref={rootRef}
-      aria-label="Featured worlds"
-    >
+    <section className="hero" ref={rootRef} aria-label="Featured world">
       <div className="media-stage" data-media-stage aria-hidden="true">
-        <div data-video className="backdrop">
-          {scene === 0 ? (
-            <div className="reference">
-              <img src="/media/eidolon-reference.webp" alt="" />
-            </div>
-          ) : (
-            <>
-              <img
-                className="poster"
-                src="/media/monolith-poster.webp"
-                alt=""
-              />
-              {!failed && (
-                <video
-                  ref={video}
-                  src="/media/monolith-hero.mp4"
-                  poster="/media/monolith-poster.webp"
-                  muted
-                  loop
-                  playsInline
-                  preload={paused ? 'none' : 'auto'}
-                  onError={() => setFailed(true)}
-                />
-              )}
-            </>
-          )}
-        </div>
+        <img
+          data-artwork
+          className="hero-artwork"
+          src="/media/golden-monolith.jpg"
+          width={1024}
+          height={1024}
+          fetchPriority="high"
+          alt=""
+        />
         <div className="scrim" />
       </div>
       <div className="hero-copy" data-headline>
@@ -160,28 +108,9 @@ export default function EidolonHero() {
       >
         <ArrowDown size={22} />
       </a>
-      <div className="scenes" data-bottom-item>
-        {scene === 1 && !failed && (
-          <button
-            aria-label={paused ? 'Play video' : 'Pause video'}
-            onClick={() => setPaused(!paused)}
-          >
-            {paused ? <Play size={15} /> : <Pause size={15} />}
-          </button>
-        )}
-        <Link
-          to={scene ? '/communities/vesper' : '/communities/eidolon'}
-          aria-live="polite"
-        >
-          {scene ? 'Vesper' : 'Eidolon'}
-        </Link>
-        <button aria-label="Previous scene" onClick={changeScene}>
-          <ChevronLeft size={18} />
-        </button>
-        <button aria-label="Next scene" onClick={changeScene}>
-          <ChevronRight size={18} />
-        </button>
-      </div>
+      <Link className="hero-world" data-bottom-item to="/communities/eidolon">
+        Eidolon
+      </Link>
     </section>
   )
 }

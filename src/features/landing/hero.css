@@ -10,11 +10,7 @@
   background: #121414;
 }
 .media-stage,
-.backdrop,
-.scrim,
-.poster,
-.hero video,
-.reference {
+.scrim {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -23,41 +19,23 @@
 }
 .media-stage {
   z-index: -1;
-}
-.poster,
-.hero video {
-  object-fit: cover;
-}
-.reference {
   container-type: size;
 }
-.reference img {
+/* Center the square artwork in the right-hand portion of the hero. */
+.hero-artwork {
   position: absolute;
-  width: max(130cqw, 360cqh);
+  right: 32%;
+  translate: 50% 0;
+  width: 100cqh;
   max-width: none;
-  height: auto;
-  left: 50%;
-  top: 50%;
-  transform: translate(-51.2%, -57.5%);
-  mask-image: linear-gradient(
-    to right,
-    transparent 16%,
-    black 32%,
-    black 70%,
-    transparent 86%
-  );
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, black 24%, black 86%, transparent);
 }
 .scrim {
   background:
-    linear-gradient(
-      90deg,
-      #090b0dee,
-      rgba(9, 11, 12, 0.67) 21%,
-      transparent 51%,
-      #0a0c0e42 80%,
-      #0a0c0ea6
-    ),
-    linear-gradient(0deg, #080a0bea, transparent 34%);
+    linear-gradient(90deg, #090b0dba, transparent 64%),
+    linear-gradient(0deg, #080a0bcc, transparent 20%);
 }
 .hero-copy {
   position: relative;
@@ -92,13 +70,12 @@
   color: #e1e0db;
   margin: 26px 0 30px;
 }
-.scenes,
+.hero-world,
 .down {
   position: absolute;
   bottom: 32px;
 }
-.down,
-.scenes button {
+.down {
   display: grid;
   place-items: center;
   border-radius: 50%;
@@ -117,30 +94,22 @@
   color: #111;
   background: var(--gold);
 }
-.scenes {
-  right: 3%;
-  gap: 8px;
-}
-.scenes button {
-  border: 1px solid #ffffff60;
-  background: #0b0d0f4d;
-}
-.scenes a {
+.hero-world {
+  right: 4%;
+  padding: 10px;
   font-size: 15px;
-  margin: 0 9px;
 }
 
 @media (max-width: 850px) {
   .hero-copy {
     width: 65%;
   }
-  .reference img {
-    left: 64%;
+  .hero-artwork {
+    width: min(100cqh, 95%);
+    right: 25%;
   }
   .scrim {
-    background:
-      linear-gradient(90deg, #090b0dc9, transparent),
-      linear-gradient(0deg, #080a0bde, transparent 45%);
+    background: linear-gradient(90deg, #090b0de6, transparent 76%);
   }
 }
 
@@ -152,16 +121,13 @@
     align-items: flex-end;
     border-radius: 16px;
   }
-  .reference {
+  .hero-artwork {
+    right: 0;
+    translate: none;
+    width: 100%;
     height: 64%;
+    object-position: center 14%;
     mask-image: linear-gradient(black 64%, transparent);
-  }
-  .reference img {
-    left: 50%;
-  }
-  .scene-1 .backdrop {
-    height: 75%;
-    mask-image: linear-gradient(black 58%, transparent);
   }
   .scrim {
     background: linear-gradient(
@@ -184,24 +150,14 @@
     margin: 15px 0 21px;
     max-width: 300px;
   }
-  .scenes,
+  .hero-world,
   .down {
     bottom: 20px;
-  }
-  .scenes {
-    right: 18px;
   }
   .down {
     left: 21px;
     margin: 0;
     width: 38px;
     height: 38px;
-  }
-  .scenes button {
-    width: 38px;
-    height: 38px;
-  }
-  .scenes a {
-    font-size: 14px;
   }
 }
