@@ -1,0 +1,189 @@
+.page {
+  padding: 45px 0 80px;
+  max-width: 1450px;
+  margin: auto;
+}
+.row,
+.line {
+  justify-content: space-between;
+  gap: 12px;
+}
+.row a,
+.page > a:not(.primary, .line),
+.account form > a,
+.page > p button {
+  color: var(--gold);
+  gap: 9px;
+}
+.row a {
+  white-space: nowrap;
+  font-size: 14px;
+}
+.page h1,
+.account h1 {
+  font-size: clamp(34px, 4.7vw, 74px);
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+  margin-bottom: 28px;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: clamp(23px, 2.25vw, 40px);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+.page h2 {
+  margin-top: 42px;
+}
+.row h2 {
+  margin: 0;
+}
+.page h1 + .row {
+  margin-top: 44px;
+}
+.cards,
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 24px;
+}
+.card {
+  --tone: #dfb376;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  background:
+    radial-gradient(
+      ellipse at 80% -55%,
+      color-mix(in srgb, var(--tone) 35%, transparent),
+      transparent 76%
+    ),
+    #15171c;
+  transition: border-color 0.25s;
+}
+.card:hover {
+  border-color: var(--tone);
+  color: white;
+}
+.card .row {
+  color: var(--tone);
+  margin-bottom: 44px;
+}
+.member {
+  gap: 6px;
+  font-size: 14px;
+}
+.vesper {
+  --tone: #c5abff;
+}
+.ironclad {
+  --tone: #8cc4eb;
+}
+.grove {
+  --tone: #8bdfba;
+}
+.ember {
+  --tone: #ee9276;
+}
+.orbit {
+  --tone: #b9c2ff;
+}
+h3 {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+.page p,
+small {
+  color: var(--muted);
+}
+.page > p,
+.columns p {
+  margin: 20px 0 26px;
+}
+.columns {
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+.line {
+  border-bottom: 1px solid var(--line);
+  padding: 20px 0;
+  flex-wrap: wrap;
+}
+.narrow {
+  max-width: 720px;
+}
+.narrow h1 {
+  margin: 45px 0 12px;
+}
+.filters {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.search {
+  flex: 1;
+  min-width: min(100%, 260px);
+  padding-left: 14px;
+  gap: 9px;
+}
+.search,
+select,
+.account input,
+textarea {
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #16181e;
+}
+.search input,
+select,
+.account input,
+textarea {
+  padding: 13px;
+  min-width: 0;
+  color: white;
+}
+.search input {
+  padding-left: 0;
+  flex: 1;
+}
+.account {
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  padding: 24px 0;
+  background: radial-gradient(ellipse at center, #352b1d80, transparent 68%);
+}
+.account form,
+.account label {
+  display: grid;
+  gap: 18px;
+}
+.account form {
+  width: min(100%, 430px);
+  padding: clamp(20px, 4vw, 38px);
+  background: #14161bf5;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  font-size: 15px;
+}
+.account h1 {
+  font-size: 38px;
+  margin-bottom: 9px;
+}
+.account label {
+  gap: 7px;
+  min-width: 0;
+}
+.account input,
+textarea {
+  width: 100%;
+  font-size: 16px;
+}
+.account a,
+.account button {
+  text-align: center;
+}
+[role='alert'] {
+  color: #ffbaa9 !important;
+}

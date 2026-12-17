@@ -1,0 +1,56 @@
+[
+  {
+    "id": "eidolon",
+    "name": "Eidolon",
+    "game": "Minecraft",
+    "mode": "Survival",
+    "about": "Rebuild the citadel with a small survival crew. We share resources and plan one big build each weekend.",
+    "match": "Citadel build relay",
+    "score": "Ember 3 · 2 Frost"
+  },
+  {
+    "id": "vesper",
+    "name": "Vesper",
+    "game": "Valorant",
+    "mode": "Competitive",
+    "about": "Find a five-stack for evening scrims. Pick a role, warm up together and review rounds after the match.",
+    "match": "Ascent scrim",
+    "score": "Nova 9 · 7 Halo"
+  },
+  {
+    "id": "ironclad",
+    "name": "Ironclad",
+    "game": "Rocket League",
+    "mode": "Ranked",
+    "about": "Queue for doubles and practice rotations with a regular partner. All ranks welcome.",
+    "match": "Doubles cup",
+    "score": "Atlas 2 · 1 Rift"
+  },
+  {
+    "id": "grove",
+    "name": "The Grove",
+    "game": "Minecraft",
+    "mode": "Creative",
+    "about": "Create a shared fantasy map, from hidden forest trails to the towers above the canopy.",
+    "match": "",
+    "score": ""
+  },
+  {
+    "id": "ember",
+    "name": "Ember",
+    "game": "Valorant",
+    "mode": "Casual",
+    "about": "Join relaxed custom games and learn new agents with other players.",
+    "match": "",
+    "score": ""
+  },
+  {
+    "id": "orbit",
+    "name": "Orbit",
+    "game": "Rocket League",
+    "mode": "Casual",
+    "about": "Weekly custom lobbies for practicing aerials and playing chaotic three-on-three matches.",
+    "match": "",
+    "score": ""
+  }
+]

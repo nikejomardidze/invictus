@@ -1,0 +1,136 @@
+:root {
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #f8f7f3;
+  background: #0c0e12;
+  --gold: #f0cf91;
+  --line: #ffffff24;
+  --muted: #b8bac1;
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+a,
+select {
+  cursor: pointer;
+}
+button,
+a {
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+a:hover,
+button:hover,
+.active {
+  color: var(--gold);
+}
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+.shell {
+  max-width: 1800px;
+  margin: auto;
+  padding: 0 clamp(16px, 3.2vw, 64px);
+}
+.topbar,
+.brand,
+.topbar nav,
+.row,
+.primary,
+.secondary,
+.scenes,
+.member,
+.search,
+.filters,
+.line,
+.row a {
+  display: flex;
+  align-items: center;
+}
+.topbar {
+  position: relative;
+  z-index: 5;
+  gap: clamp(20px, 3vw, 50px);
+  height: 86px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.brand {
+  margin-right: auto;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.09em;
+  gap: 12px;
+}
+.mark {
+  width: 32px;
+  height: 30px;
+  display: block;
+  background: var(--gold);
+  clip-path: polygon(
+    0 0,
+    22% 0,
+    50% 63%,
+    78% 0,
+    100% 0,
+    57% 100%,
+    43% 100%,
+    0 0,
+    40% 0,
+    60% 0,
+    50% 28%,
+    40% 0
+  );
+}
+.topbar nav {
+  gap: clamp(20px, 2.4vw, 44px);
+}
+.primary,
+.secondary {
+  display: inline-flex;
+  gap: 16px;
+  padding: 13px 21px;
+  justify-content: center;
+  border-radius: 9px;
+  min-height: 46px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.primary {
+  color: #19160e;
+  background: var(--gold);
+}
+.primary:hover {
+  color: #14100c;
+  background: #ffe2b1;
+}
+.secondary {
+  border: 1px solid var(--line);
+}
+.sign {
+  font-size: 14px;
+  min-height: 40px;
+  padding: 10px 16px;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.hamburger {
+  display: none;
+}

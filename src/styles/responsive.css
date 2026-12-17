@@ -1,0 +1,79 @@
+@media (max-width: 850px) {
+  .topbar {
+    height: 72px;
+    gap: 15px;
+    margin-bottom: 16px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 8px;
+  }
+  .mark {
+    width: 25px;
+    height: 24px;
+  }
+  .sign {
+    max-width: 36vw;
+    font-size: 13px;
+    padding: 8px 12px;
+    min-height: 36px;
+  }
+  .sign svg {
+    display: none;
+  }
+  .hamburger {
+    display: block;
+  }
+  .topbar nav {
+    display: none;
+  }
+  .topbar nav.open {
+    display: grid;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 22px;
+    background: #13161c;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .columns {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+@media (max-width: 620px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .page {
+    padding-top: 30px;
+  }
+  .row a {
+    font-size: 13px;
+  }
+  .row h2 {
+    font-size: 21px;
+  }
+  .row a svg {
+    display: none;
+  }
+  .filters select {
+    flex: 1;
+  }
+  .line {
+    font-size: 15px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
